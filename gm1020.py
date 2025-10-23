@@ -252,6 +252,9 @@ def decode_lux(b1, b2):
         decimal = False
     if reading & 0x8000:
         lux *= 100
+        decimal = False        
+    if reading & 0xC000:
+        lux *= 1000
         decimal = False
     if decimal:
         return '%.1f' % lux
